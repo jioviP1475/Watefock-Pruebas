@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WATEFOCK · Prueba de fluidez</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#0a1026;color:#eef3ff;font:20px/1.5 system-ui,sans-serif;padding:28px;max-width:1180px;margin:auto}h1{font-size:34px;margin:0 0 6px}p{margin:6px 0 18px;color:#b9c5e6}.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));margin:18px 0 26px}
+a.b{display:block;text-decoration:none;color:#0a1026;background:#7fe9ff;border-radius:16px;padding:20px 22px;font-weight:700;font-size:23px}a.b small{display:block;font-weight:500;font-size:17px;margin-top:4px}a.b.h{background:#7ddc8a}a.l{background:#26315c;color:#fff}table{border-collapse:collapse;width:100%;font-size:19px}th,td{padding:9px 10px;text-align:center;border-bottom:1px solid #2a3664}th:first-child,td:first-child{text-align:left}.m{color:#ff8b8b}.r{color:#ffd36a}.v{color:#8df0a0}td b{font-size:23px}button{font:600 18px system-ui;padding:12px 20px;border:0;border-radius:12px;background:#26315c;color:#fff;margin:18px 10px 0 0}.caja{overflow-x:auto}</style></head><body>
+<h1>Prueba de fluidez</h1><p>Haz las cuatro en orden, sin grabar video. Cada una dura cerca de un minuto y vuelve sola a esta página.</p><div class="g" id="p"></div>
+<div class="caja"><table id="t"></table></div><p id="r"></p><button id="c">Copiar resultados</button><button id="z">Borrar resultados</button>
+<p style="margin-top:30px">Para jugar libremente viendo los cuadros por segundo:</p><div class="g"><a class="b l" href="v24.html?libre">24 que probaste<small>con contador</small></a><a class="b l" href="v24_sin_edificio.html?libre">24 sin el edificio nuevo<small>con contador</small></a></div>
+<script>
+const P=[['v24',2,'1 · 24 que probaste','ultra'],['v23',2,'2 · Versión 23','ultra'],['v24_sin_edificio',2,'3 · 24 sin el edificio nuevo','ultra'],['v24',1,'4 · 24 que probaste','equilibrada']],G=['rendimiento','equilibrada','ultra'];
+let T={};try{T=JSON.parse(localStorage.getItem('wf_fluidez')||'{}');}catch(e){}
+document.getElementById('p').innerHTML=P.map(([v,g,n,q])=>`<a class="b ${T[v+'_'+g]?'h':''}" href="${v}.html?graf=${g}">${T[v+'_'+g]?'✓ ':''}${n}<small>${q}</small></a>`).join('');
+const H=P.filter(([v,g])=>T[v+'_'+g]),med=R=>{const f=Object.values(R.lug).filter(Boolean).map(x=>x.f);return f.reduce((a,b)=>a+b,0)/f.length;},cl=f=>f<30?'m':f<60?'r':'v';
+if(H.length){const f0=T[H[0][0]+'_'+H[0][1]],L=Object.keys(f0.lug),N={sin:'Sin ciudad',solo:'Solo ciudad',nada:'Sin dibujar'};
+  document.getElementById('t').innerHTML='<tr><th>Cuadros por segundo</th>'+H.map(h=>`<th>${h[2].slice(4)}<br>${h[3]}</th>`).join('')+'</tr>'+[['Media',R=>med(R)],...L.map(l=>[l,R=>R.lug[l]?.f]),...Object.keys(N).map(k=>[N[k],R=>R.fase[k]?.f])].map(([n,f],i)=>'<tr><td>'+n+'</td>'+H.map(h=>{const x=f(T[h[0]+'_'+h[1]]);return x?`<td class="${cl(x)}">${i?'':'<b>'}${Math.round(x)}${i?'':'</b>'}</td>`:'<td>–</td>';}).join('')+'</tr>').join('');
+  document.getElementById('r').textContent='Rojo: menos de 30, el juego va en cámara lenta. Amarillo: de 30 a 59. Verde: 60 o más.';}
+document.getElementById('c').onclick=async e=>{const x=JSON.stringify(T);try{await navigator.clipboard.writeText(x);e.target.textContent='Copiado';}catch(q){prompt('Copia este texto',x);}};
+document.getElementById('z').onclick=()=>{localStorage.removeItem('wf_fluidez');location.reload();};
+</script></body></html>
